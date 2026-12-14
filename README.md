@@ -1,80 +1,102 @@
 # DBMS Testing Paper Summary
 
-**简体中文** · [English](README.en.md)　|　[浏览在线论文库](https://sedslab.github.io/DBMS-Testing-Paper-Summary/)
+**English** · [简体中文](README.zh-CN.md)　|　[Browse the online library](https://sedslab.github.io/DBMS-Testing-Paper-Summary/)
 
-收录 **CCF-A 类会议和期刊** 的 DBMS Testing 论文，并将 **arXiv 预印本** 单独分类。直接打开 `DMBS testing website/index.html` 即可使用。点击年度柱形图、会议、期刊或 arXiv 图例、Venue 和研究主题进行组合筛选。搜索支持标题、摘要、作者、主题及 DOI，排序菜单可选 **By venue**。
+Explore research on testing database management systems (DBMSs). The library covers **CCF-A conferences and journals** and lists **arXiv preprints** separately. To browse offline, download the repository and open `DMBS testing website/index.html` in a browser.
 
-点击论文标题、卡片空白处或 **Abstract** 展开原文摘要，再点一次收起。**Abstract source** 可查看摘要来源，**Paper** 或 **Accepted** 打开论文或会议页面。尚未找到摘要的条目标为 **Abstract pending**。已收录的摘要随书目发布，可离线阅读。
+- **Find papers.** Search titles, abstracts, authors, topics, or DOIs. Combine a year in the chart with a publication type, venue, or research topic. Choose **By venue** to group the results.
+- **Read an abstract.** Click a paper title, the blank area of its card, or **Abstract**. Click again to collapse it. Saved abstracts are available offline. **Abstract pending** means the library has yet to obtain an abstract.
+- **Check the source.** Follow **Abstract source** to see where the text came from. **Paper** or **Accepted** opens the paper or the conference listing.
 
-- [爬取思路与完备性验证](CRAWLING.md) · [论文库](DMBS%20testing%20website/data/papers.js) · [会议官网配置](DMBS%20testing%20website/scripts/conferences.json) · [CCF-A 白名单](DMBS%20testing%20website/scripts/venues.json)
-- [官网采集](DMBS%20testing%20website/scripts/official.py) · [DBLP 检索](DMBS%20testing%20website/scripts/scan.py) · [筛选和合并](DMBS%20testing%20website/scripts/fetch_papers.py) · [每周工作流](.github/workflows/pages.yml)
+[Collection and coverage guide (Chinese)](CRAWLING.md) · [Catalog](DMBS%20testing%20website/data/papers.js) · [Conference sources](DMBS%20testing%20website/scripts/conferences.json) · [CCF-A venue list](DMBS%20testing%20website/scripts/venues.json) · [Weekly workflow](.github/workflows/pages.yml)
 
-## 官网优先的更新流程
+## How the library finds papers
 
-[DBLP 按论文集或期刊卷批量收录](https://dblp.org/faq/Should%2BI%2Bnotify%2Bdblp%2Bwhenever%2BI%2Bpublish%2Ba%2Bnew%2Bpaper.html)。会议公布录用名单后，到 DBLP 可检索到之间可能有时间差。
+A conference may announce accepted papers before they appear in DBLP, which [indexes proceedings and journal volumes in batches](https://dblp.org/faq/Should%2BI%2Bnotify%2Bdblp%2Bwhenever%2BI%2Bpublish%2Ba%2Bnew%2Bpaper.html). The weekly update checks conference websites first and uses DBLP for historical coverage and publication details.
 
-1. 每周先读取会议官网的 Accepted Papers、研究轨道或正式议程。VLDB 读取 PVLDB 官方卷目。首次覆盖 2026 和 2027 届，此后按上届、当届、下届滚动，最早从 2026 届开始。每个解析器只读取指定栏目。没有录用记录、页面改版、年份跳转和访问失败均记入 `sources.json`。新一届使用网址模板探测，需定期检查模板和分会场名称。
-2. 按 [CCF 第七版](https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml) 的 A 类名单和主题筛选。对明确相关、已公布作者的正式研究论文，先用会议年份和官方链接入库，标为 **Accepted**。网页可点标签追溯来源。同一名单中的多篇论文可以共用官方地址。
-3. 再用 [DBLP 每日 XML](https://dblp.org/xml/) 扫描全部年份，补充正式出版信息、期刊和历史论文。按规范化标题、DOI 或独立论文链接去重。同名同 venue 的已录用论文匹配正式题录后更新作者、年份、论文链接和已有 DOI，保留官网入口与 ID，去掉 Accepted 标记。正式题录年份可能早于会议年份。改题、同名和会议扩展版需人工复核。
-4. [摘要采集脚本](DMBS%20testing%20website/scripts/abstracts.py) 在合并前读取官网摘要，并从 Crossref、arXiv、OpenAlex 等来源补查候选论文。标题只命中部分条件时，摘要中直接描述 DBMS 测试的语句可以补足证据。弱相关记录留待复核。没有摘要时沿用标题规则。
-5. 使用 [SQLancer 引用清单](https://sqlancer.github.io/impact/) 和 [awesome-dbms-testing](https://github.com/wengsy150943/awesome-dbms-testing) 交叉查漏。两者只产生审核线索，不直接写入书目。
+1. **Read official announcements.** The [conference collectors](DMBS%20testing%20website/scripts/official.py) read accepted-paper lists, research tracks, technical programs, and official PVLDB volumes. They check the previous, current, and next conference years, starting with 2026. The first run covered 2026 and 2027. Each parser targets specific sections. Empty lists, changed layouts, redirects to another year, and request failures appear in `sources.json`. URL templates and track names need periodic review.
+2. **Identify accepted papers.** A relevant research paper with named authors at a venue ranked A in the [seventh edition of the CCF list](https://www.ccf.org.cn/Academic_Evaluation/By_category/2026-03-31/870181.shtml) can enter the library with its conference year, an official link, and an **Accepted** label. Several papers can share one announcement page.
+3. **Search all publication years.** The [DBLP scanner](DMBS%20testing%20website/scripts/scan.py) reads the [daily XML dump](https://dblp.org/xml/) to find journal articles, older papers, and newly indexed proceedings. It also keeps selected titles that mention only a testing method or only a database system for further screening.
+4. **Check abstracts and merge versions.** The [abstract collector](DMBS%20testing%20website/scripts/abstracts.py) uses conference pages, Crossref, arXiv, OpenAlex, and other sources. A direct statement about testing a DBMS can clarify an ambiguous title. Weak matches go to review. When no abstract is available, the title rules still apply. The [merge script](DMBS%20testing%20website/scripts/fetch_papers.py) checks normalized titles, DOIs, and paper-specific links. When a publication matches an accepted paper at the same venue, the library updates the authors, year, link, and available DOI, keeps the original ID and conference link, and removes **Accepted**. Publication years can precede conference years.
+5. **Check for omissions.** [SQLancer Impact](https://sqlancer.github.io/impact/) and [awesome-dbms-testing](https://github.com/wengsy150943/awesome-dbms-testing) provide leads for manual review. The workflow never adds a paper solely because it appears on either list.
 
-### arXiv 预印本
+### arXiv preprints
 
-点击左侧 **arXiv preprints**、图例中的 **arXiv** 或下拉菜单里的同名选项，可按年份、关键词和研究主题进一步筛选。预印本不赋予 CCF 等级。
+Choose **arXiv preprints** in the sidebar or **arXiv** in the chart legend or venue menu. You can then narrow the results by year, keyword, and topic. Preprints have no CCF rank.
 
-每周更新从 DBLP 的 CoRR 记录中识别 arXiv 链接与 DOI，应用主题筛选及人工排除规则。CoRR 同步可能滞后，不能保证覆盖 arXiv 当周全部投稿。同一规范化标题的论文获 A 类会议录用或被 A 类期刊收录后，保留一条主记录和 arXiv 链接。改题及跨版本匹配仍需复核。46 篇对照集只检验正式论文覆盖情况。
+The weekly update identifies arXiv links and DOIs in DBLP's CoRR records, then applies topic filters and manual exclusions. CoRR can lag behind new submissions. When a preprint and a qualifying conference or journal paper share a normalized title, the library keeps one entry with an arXiv link. Renamed papers, identical titles, and extended journal versions need manual review.
 
-### 官网来源
+### Conference websites
 
-| 领域 | 已配置会议 |
+| Area | Conferences monitored directly |
 | --- | --- |
-| 数据库 | SIGMOD、VLDB、ICDE |
-| 安全 | IEEE S&P、USENIX Security、CCS、NDSS |
-| 系统 | OSDI、SOSP、EuroSys、ASPLOS、FAST、NSDI |
-| 软件工程和编程语言 | ICSE、FSE、ASE、ISSTA、OOPSLA、PLDI、POPL |
+| Databases | SIGMOD, VLDB, ICDE |
+| Security | IEEE S&P, USENIX Security, CCS, NDSS |
+| Systems | OSDI, SOSP, EuroSys, ASPLOS, FAST, NSDI |
+| Software engineering and programming languages | ICSE, FSE, ASE, ISSTA, OOPSLA, PLDI, POPL |
 
-其他 A 类会议和期刊通过 DBLP 补查。分级映射参考[第七版结构化转录](https://github.com/haozhou-wong/ccf-recommended-list-2026-markdown/blob/main/data/ccf-2026.json)，配置中包含 95 个基础系列键。PVLDB 对应 VLDB，VLDB Journal 单列。PACMPL、PACMSE 按期号解析。PACMMOD 同时刊登 SIGMOD 和 PODS，不能仅凭刊名认定为 A 类。纯数字期号需通过已核实的 SIGMOD 官网题名或人工确认的 DBLP key 匹配。
+DBLP supplies records for other CCF-A conferences and journals. The venue configuration contains 95 base series keys and draws on a [structured transcription of the CCF list](https://github.com/haozhou-wong/ccf-recommended-list-2026-markdown/blob/main/data/ccf-2026.json).
 
-### 收录标准
+PVLDB papers appear under VLDB. The VLDB Journal has its own entry. For PACMPL and PACMSE, the issue identifies the conference. PACMMOD publishes both SIGMOD and PODS papers, so a numeric issue alone cannot establish eligibility. The collector checks the title against the official SIGMOD list or uses a manually verified DBLP key.
 
-- 主要研究对象为 DBMS、SQL / 图查询引擎、优化器、事务隔离、分布式存储等。检索结合 testing、fuzzing、logic bugs、runtime errors、performance regression、metamorphic、isolation checking 等方法与问题词。
-- 正式发表渠道排除 CCF-B、C 和未分级 venue。排除 Workshop、Demo、Companion、产业展示等非主会研究轨道。通常只有能核对论文集名和至少 8 页页码范围的 DBLP 会议记录才自动纳入。页数是分流信号，不能证明文章类型。
-- 应用层测试、一般 SQL 注入、Text-to-SQL 模型评测及纯吞吐量排名不属于主要范围。不确定的候选进入复核表。
-- [decisions.json](DMBS%20testing%20website/scripts/decisions.json) 按 DBLP key 记录人工纳入或排除决定，纳入仍受白名单限制。已经入库的错误条目还需从 `data/papers.js` 删除，官网特例可在 `excluded()` 中记录。
+### Inclusion criteria
 
-## 覆盖检查
+- **Research focus.** The system under test can be a DBMS, SQL or graph query engine, optimizer, transaction isolation implementation, or distributed storage system. Search terms cover fuzzing, logic bugs, runtime errors, performance regressions, metamorphic testing, and isolation checking.
+- **Publication type.** The formal publication list excludes CCF-B, CCF-C, and unranked venues, as well as workshops, demos, companion proceedings, and industry showcases. Automatic screening of DBLP conference papers generally requires a matching proceedings title and a page range spanning at least eight pages. Page count alone cannot establish the track.
+- **Scope boundaries.** Application testing, general SQL injection studies, Text-to-SQL model evaluation, and throughput rankings alone fall outside the scope. Ambiguous cases go to review.
+- **Manual corrections.** Record inclusion or exclusion decisions by DBLP key in [decisions.json](DMBS%20testing%20website/scripts/decisions.json). Venue restrictions still apply. Remove incorrect entries already in the catalog from `data/papers.js` as well. For exceptions from conference pages, update `excluded()` in the merge script.
 
-2026-12-14 的本地验证版本共有 **147 篇**，其中 CCF-A 会议 114 篇、CCF-A 期刊 10 篇、独立 arXiv 预印本 23 篇。另有 19 篇 A 类论文附有 arXiv 链接，不重复计数。官网采集覆盖 20 个会议的 24 份有效名单或议程，共解析 4,828 条题录，另有 16 个下届入口暂未获取有效名单。官网来源补入 [SIGMOD 2027](https://2027.sigmod.org/sigmod_papers.shtml) 的 OraclePlate、[ICDE 2027](https://icde2027.github.io/accepted-papers.html) 的 State-Induced Approximate Metamorphic Testing 以及 [CCS 2026](https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html) 的 Accio。
+## Coverage checks
 
-本次使用的 DBLP 快照含 8,581,439 条带标题的会议和期刊记录。[46 篇 A 类对照集](DMBS%20testing%20website/scripts/reference.txt) 来自社区清单的前四个 DBMS Testing 主题，经轨道、venue 和版本筛选。DBLP 宽检索命中 45 篇，官网与 DBLP 联合检索命中 46 篇，最终网站包含全部 46 篇。差异项为 [ICSE 2026 的 VDBFuzz](https://conf.researchr.org/details/icse-2026/icse-2026-research-track/97/VDBFuzz-Understanding-and-Detecting-Crash-Bugs-in-Vector-Database-Management-Systems)。
+The local snapshot verified on **December 14, 2026** contained **147 papers**, including 145 with abstracts.
 
-**无法保证零遗漏。** 对照集用于检测规则退化，曾参与规则调整，不代表整个领域。官网未更新、页面模板改变、标题没出现目标词、改题和来源延迟都可能漏收。建议定期查阅新一届主会目录及综述参考文献，补充独立对照论文。
+| Category | Papers |
+| --- | ---: |
+| CCF-A conferences | 114 |
+| CCF-A journals | 10 |
+| Standalone arXiv preprints | 23 |
 
-这份快照有 145 篇论文附带摘要。每次刷新后，可在 Actions 的 **coverage** 附件查阅以下文件。
+Another 19 conference or journal entries included arXiv links. Each counted once. The collectors parsed 4,828 listings from 24 usable lists or programs across 20 conferences. Sixteen upcoming editions had no usable list at the time. Official announcements supplied OraclePlate at [SIGMOD 2027](https://2027.sigmod.org/sigmod_papers.shtml), State-Induced Approximate Metamorphic Testing at [ICDE 2027](https://icde2027.github.io/accepted-papers.html), and Accio at [CCS 2026](https://www.sigsac.org/ccs/CCS2026/program/accepted-papers.html).
 
-| 文件 | 检查内容 |
+The DBLP snapshot contained 8,581,439 conference and journal records with titles. The [46-paper reference set](DMBS%20testing%20website/scripts/reference.txt) came from the first four DBMS testing topics in the community list, after checking venues, tracks, and versions. The DBLP title search found 45 of 46. The [ICSE 2026 listing for VDBFuzz](https://conf.researchr.org/details/icse-2026/icse-2026-research-track/97/VDBFuzz-Understanding-and-Detecting-Crash-Bugs-in-Vector-Database-Management-Systems) supplied the missing title. All 46 appeared in the final catalog.
+
+**Finding all 46 reference papers does not guarantee complete coverage.** We used the same set to tune the rules and check for regressions. It covers formal publications only and cannot measure recall across the field or on arXiv. Changed layouts, unexpected terminology, renamed papers, and indexing delays can all cause omissions. Check new programs and survey bibliographies periodically to find independent examples.
+
+After a refresh, download the **coverage** artifact from the GitHub Actions run.
+
+| File | What to check |
 | --- | --- |
-| `sources.json` | 每个官网 URL、届次、解析数量及未成功原因 |
-| `report.json` | 官网新增、正式题录补全、来源与对照集缺失情况 |
-| `abstract-sources.json`、`abstract-review.tsv` | 摘要缺失情况、接口错误和用于筛选的摘要证据 |
-| `official-review.tsv`、`review.tsv` | 官网与 DBLP 的待复核题录 |
-| `leads.tsv` | 引用和社区清单的未匹配线索，可能含范围外文献 |
+| `sources.json` | Conference URLs, editions, parsed counts, and reasons for failures |
+| `report.json` | New entries, publication updates, missing series, and reference-set gaps |
+| `abstract-sources.json`, `abstract-review.tsv` | Missing abstracts, lookup errors, and abstract evidence used in screening |
+| `official-review.tsv`, `review.tsv` | Conference and DBLP records awaiting review |
+| `leads.tsv` | Unmatched citations and community entries, including possible out-of-scope papers |
 
-所有官网均不可用、DBLP 数据损坏或规模异常、核心系列缺失、DBLP 对照检索缺失超过 1 篇、最终对照集缺失、重复、非 A 类正式发表记录或一次变更超过 50 篇时，工作流停止发布。已有记录不会因来源暂时下线被自动删除。
+The workflow stops publication if all conference sources fail, the DBLP scan is incomplete or unusually small, or a core series falls below its minimum count. It also stops if DBLP misses more than one reference title, the final catalog misses any reference title, validation finds duplicates or ineligible venues, or a run adds or promotes more than 50 entries. A temporary source outage leaves existing papers in the catalog.
 
-## 部署和运行
+## Deployment and local use
 
-在 GitHub Pages 启用之前，Actions 仍然会测试和打包网站，并按计划更新书目。打开 **Actions → DBMS Testing Library** 的成功运行记录，下载 **Artifacts → website**，解压后打开 `index.html` 即可浏览。仓库维护者启用 Pages 后，重新运行工作流即可发布。
+### GitHub Pages
 
-1. 将项目放到 GitHub 仓库 main 分支根目录，保留隐藏目录 `.github/workflows/`。在 **Settings → Pages → Build and deployment → Source** 选择 **GitHub Actions**，详见[官方说明](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)。
-2. 确认组织策略和分支规则允许 Actions 写回 main。在 **Actions → DBMS Testing Library → Run workflow** 手动触发。取消 refresh 可直接发布现有书目。
-3. 推送 main 会触发校验和部署。计划每周一北京时间 09:17 全量刷新，成功后只提交 `data/papers.js`，并发布 HTML、CSS、app.js 和 data/papers.js。调度可能延迟，公开仓库长期无活动可能被[停用计划任务](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)。
-4. 旧版本的 `data/progress.json` 不参与网站或部署。若仓库原先已跟踪该文件，请注意 Git 历史仍可能包含其内容。
+1. Keep the project at the root of the `main` branch, including `.github/workflows/`. Choose **GitHub Actions** under **Settings → Pages → Build and deployment → Source**. See the [GitHub Pages setup guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+2. Make sure repository policies and branch rules allow Actions to write to `main`. Open **Actions → DBMS Testing Library → Run workflow**. Clear the refresh checkbox to publish the existing catalog without downloading new data.
+3. A push to `main` validates and packages the site. With Pages enabled, the workflow also deploys it. Otherwise, download the **website** artifact from a successful run, extract it, and open `index.html`.
+4. A full refresh is scheduled for **Mondays at 09:17 Beijing time (01:17 UTC)**. Successful refreshes commit changes only to `data/papers.js`. The site contains `index.html`, `styles.css`, `app.js`, and `data/papers.js`. Scheduled runs can be delayed, and GitHub may [disable schedules in inactive public repositories](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows).
 
-本地可直接打开 HTML，或在 `DMBS testing website` 中运行 `python server.py` 后访问[本地预览](http://127.0.0.1:8000/)。预览服务器仅提供上述四个静态文件。
+The site and deployment exclude the legacy `data/progress.json`. If a repository previously tracked it, older commits may still contain it.
 
-使用 Python 3.12 在同一目录运行以下命令。完整更新需下载约 1.1 GB 的 DBLP 压缩书目。
+### Local preview and refresh
+
+From the repository root, enter the website directory and start the optional preview server.
+
+```sh
+cd "DMBS testing website"
+python server.py
+```
+
+Open [the local preview](http://127.0.0.1:8000/). The server exposes only the four static files listed above. Stop it with Ctrl+C before running the following commands in the same directory.
+
+Use Python 3.12. The first three commands install the dependency and run the offline checks. A full refresh downloads about 1.1 GB of compressed DBLP data.
 
 ```sh
 python -m pip install "lxml>=5,<7"
@@ -88,4 +110,4 @@ python scripts/fetch_papers.py --official ../audit/official.json --abstracts ../
 python scripts/crosscheck.py
 ```
 
-只更新官网记录时可省略下载和扫描，执行 `python scripts/fetch_papers.py --official ../audit/official.json`。本地报告写入仓库根目录 `audit/`。
+For a conference-only refresh, run `python scripts/official.py` followed by `python scripts/fetch_papers.py --official ../audit/official.json`. Local reports go to `audit/` at the repository root.
