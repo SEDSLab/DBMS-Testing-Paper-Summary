@@ -1,0 +1,105 @@
+[
+  {
+    "series": "conf/sigmod",
+    "parser": "sigmod",
+    "url": "https://{year}.sigmod.org/sigmod_papers.shtml"
+  },
+  {
+    "series": "conf/icde",
+    "parser": "icde",
+    "url": "https://icde{year}.github.io/accepted-papers.html"
+  },
+  {
+    "series": "conf/vldb",
+    "parser": "pvldb",
+    "url": "https://www.vldb.org/pvldb/volumes/{volume}/"
+  },
+  {
+    "series": "conf/sp",
+    "parser": "sp",
+    "url": "https://www.ieee-security.org/TC/SP{year}/accepted-papers.html",
+    "next": "https://sp{year}.ieee-security.org/accepted-papers.html"
+  },
+  {
+    "series": "conf/ccs",
+    "parser": "ccs",
+    "url": "https://www.sigsac.org/ccs/CCS{year}/program/accepted-papers.html"
+  },
+  {
+    "series": "conf/ndss",
+    "parser": "ndss",
+    "url": "https://www.ndss-symposium.org/ndss{year}/accepted-papers/"
+  },
+  {
+    "series": "conf/uss",
+    "parser": "usenix",
+    "url": "https://www.usenix.org/conference/usenixsecurity{yy}/technical-sessions"
+  },
+  {
+    "series": "conf/osdi",
+    "parser": "usenix",
+    "url": "https://www.usenix.org/conference/osdi{yy}/technical-sessions"
+  },
+  {
+    "series": "conf/fast",
+    "parser": "usenix",
+    "url": "https://www.usenix.org/conference/fast{yy}/technical-sessions"
+  },
+  {
+    "series": "conf/nsdi",
+    "parser": "usenix",
+    "url": "https://www.usenix.org/conference/nsdi{yy}/technical-sessions"
+  },
+  {
+    "series": "conf/sosp",
+    "parser": "sosp",
+    "url": "https://sigops.org/s/conferences/sosp/{year}/accepted.html"
+  },
+  {
+    "series": "conf/asplos",
+    "parser": "asplos",
+    "url": "https://www.asplos-conference.org/asplos{year}/program/index.html"
+  },
+  {
+    "series": "conf/icse",
+    "parser": "researchr",
+    "url": "https://conf.researchr.org/track/icse-{year}/icse-{year}-research-track"
+  },
+  {
+    "series": "conf/issta",
+    "parser": "researchr",
+    "url": "https://conf.researchr.org/track/issta-{year}/issta-{year}-research-papers"
+  },
+  {
+    "series": "conf/kbse",
+    "parser": "researchr",
+    "url": "https://conf.researchr.org/track/ase-{year}/ase-{year}-research-track"
+  },
+  {
+    "series": "conf/sigsoft",
+    "parser": "researchr",
+    "url": "https://conf.researchr.org/track/fse-{year}/fse-{year}-research-papers",
+    "next": "https://conf.researchr.org/track/fse-{year}/fse-{year}-papers"
+  },
+  {
+    "series": "conf/oopsla",
+    "parser": "researchr",
+    "url": "https://conf.researchr.org/track/splash-{year}/oopsla-{year}",
+    "next": "https://conf.researchr.org/track/splash-{year}/splashoopsla{year}"
+  },
+  {
+    "series": "conf/eurosys",
+    "parser": "eurosys",
+    "url": "https://{year}.eurosys.org/papers.html"
+  },
+  {
+    "series": "conf/popl",
+    "parser": "researchr",
+    "url": "https://conf.researchr.org/track/POPL-{year}/POPL-{year}-popl-research-papers"
+  },
+  {
+    "series": "conf/pldi",
+    "parser": "researchr",
+    "url": "https://conf.researchr.org/track/pldi-{year}/pldi-{year}-papers"
+  }
+]

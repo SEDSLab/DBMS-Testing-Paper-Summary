@@ -1,0 +1,46 @@
+Differentially testing database transactions for fun and profit
+Sequence-Oriented DBMS Fuzzing
+DBStorm: Generating Various Effective Workloads for Testing Isolation Levels
+Fucci: Database Transaction Fuzzing via Random Conflict Construction and Multilevel Constraint Solving
+Simple testing can expose most critical transaction bugs: understanding and detecting write-specific serializability violations in database systems
+Coni: Detecting Database Connector Bugs via State-Aware Test Case Generation
+Thanos: DBMS Bug Detection via Storage Engine Rotation Based Differential Testing
+DepState: Detecting Synchronization Failure Bugs in Distributed Database Management Systems
+Detecting Transactional Bugs in Database Engines via Graph-Based Oracle Construction
+Detecting Isolation Bugs via Transaction Oracle Construction
+Leopard: A Black-Box Approach for Efficiently Verifying Various Isolation Levels
+Viper: A Fast Snapshot Isolation Checker
+Plume: efficient and complete black-box checking of weak isolation levels
+Detecting Isolation Anomalies in Relational DBMSs
+Boosting End-to-End Database Isolation Checking via Mini-Transactions
+Vbox: efficient black-box serializability verification
+Fast Verification of Strong Database Isolation
+Online Timestamp-based Transactional Isolation Checking of Database Systems
+Testing Database Engines via Pivoted Query Synthesis
+Detecting optimization bugs in database engines via non-optimizing reference engine construction
+Griffin: Grammar-Free DBMS Fuzzing
+Testing Database Engines via Query Plan Guidance
+DynSQL: Stateful Fuzzing for Database Management Systems with Complex and Valid SQL Query Generation
+PINOLO: Detecting Logical Bugs in Database Management Systems with Approximate Query Synthesis
+Detecting logic bugs in database engines via equivalent expression transformation
+Detecting metadata-related logic bugs in database systems via raw database construction
+Keep it simple: testing databases via differential query plans
+SQLess: dialect-agnostic SQL query simplification
+Automated discovery of test oracles for database management systems using LLMs
+Detecting Schema-Related Logic Bugs in Relational DBMSs via Equivalent Database Construction
+Semantic Conformance Testing of Relational DBMS
+QTRAN: Extending Metamorphic-Oracle based Logical Bug Detection Techniques for Multiple-DBMS Dialect Support
+Constant Optimization Driven Database System Testing
+Finding Logic Bugs in Spatial Database Engines via Affine Equivalent Inputs
+Detecting Logic Bugs in DBMSs via Equivalent Data Construction
+SRS: Detecting Logic Bugs of Join Implementation in DBMSs via Set Relation Synthesis
+Detecting Join Bugs in Database Engines via Join Implication Reasoning
+EPSC: Testing Database Management Systems via Equivalent Prepared Statement Construction
+PUPPY: Finding Performance Degradation Bugs in DBMSs via Limited-Optimization Plan Construction
+Hulk: Exploring Data-Sensitive Performance Anomalies in DBMSs via Data-Driven Analysis
+Finding Missed Optimizations in DBMSs through Unbalanced Short-Circuit Query Construction
+Finding Logic Bugs in Graph-processing Systems via Graph-cutting
+VDBFuzz: Understanding and Detecting Crash Bugs in Vector Database Management Systems
+Dinkel: State-Aware and Granular Framework for Validating Graph Databases
+ACME: Automated Clause Mapping Engine for Testing Emerging Database Systems
+Unicorn: detect runtime errors in time-series databases with hybrid input synthesis

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.xml.gz
+/matches.json
+/_site/
+/audit/
+DMBS testing website/data/progress.json
+DMBS testing website/data/progress.json.tmp

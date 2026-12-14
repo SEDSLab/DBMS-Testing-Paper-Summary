@@ -3,68 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A curated, searchable index of DBMS testing research papers.">
+  <meta name="description" content="Explore research on database system testing by venue, topic, and publication year.">
   <title>DBMS Testing Paper Summary</title>
-  <link rel="stylesheet" href="styles.css?v=3">
-  <script src="data/papers.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/papers.js"></script>
+  <script defer src="app.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <div class="heading-group">
-        <h1><span>DBMS Testing</span> Paper Summary</h1>
-        <p id="total" class="total-count" aria-label="Total paper count"></p>
-      </div>
-    </div>
+  <header>
+    <button id="menu" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation" data-icon="menu"></button>
+    <svg class="brand" viewBox="0 0 36 36" aria-hidden="true">
+      <rect width="36" height="36" rx="9" fill="#2862ea"/>
+      <g stroke="white" stroke-width="1.9" fill="none">
+        <ellipse cx="18" cy="10.5" rx="9" ry="3.8"/>
+        <path d="M9 10.5v14.8a9 3.8 0 0 0 18 0V10.5M9 18a9 3.8 0 0 0 18 0"/>
+      </g>
+    </svg>
+    <h1><span>DBMS Testing</span> Paper Summary</h1>
+    <span id="updated"></span>
+    <a class="repo" href="https://github.com/SEDSLab/DBMS-Testing-Paper-Summary" target="_blank" rel="noopener" aria-label="GitHub repository">
+      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.18.55-.39v-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.93-.89-1.18-.89-1.18-.73-.49.05-.48.05-.48.81.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.88.31-1.59.83-2.15-.08-.2-.36-1.02.08-2.12 0 0 .68-.22 2.2.82a7.8 7.8 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.52.56.83 1.27.83 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.5v2.18c0 .21.15.46.55.39A8 8 0 0 0 8 0Z"/></svg>
+      <span>GitHub</span>
+    </a>
   </header>
-
-  <main class="main-content">
-    <nav class="view-tabs" aria-label="Paper views">
-      <button class="view-tab active" type="button" data-view="all" aria-pressed="true">All papers</button>
-      <button class="view-tab" type="button" data-view="read" aria-pressed="false">
-        Read <span id="read-count" class="read-count" aria-label="Number of read papers">0</span>
-      </button>
+  <aside id="sidebar">
+    <nav aria-label="Library">
+      <h2>Library</h2>
+      <button id="all" data-icon="library">All papers <span id="total"></span></button>
+      <button data-kind="preprint" data-icon="file">arXiv preprints <span id="preprint-count"></span></button>
     </nav>
-
-    <section class="filters" aria-label="Paper filters">
-      <label class="search-field">
-        <span class="sr-only">Search papers</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-3.5-3.5"></path>
-        </svg>
-        <input id="search" type="search" placeholder="Search by title, author, topic…" autocomplete="off">
-      </label>
-
-      <label class="select-field">
-        <span class="sr-only">Filter by year</span>
-        <select id="year">
-          <option value="all">All Years</option>
-        </select>
-      </label>
-
-      <label class="select-field">
-        <span class="sr-only">Filter by venue</span>
-        <select id="venue">
-          <option value="all">All Venues</option>
-        </select>
-      </label>
+    <nav aria-label="Browse venues"><h2>CCF-A Venues</h2><div id="groups"></div></nav>
+    <nav aria-label="Research topics"><h2>Research topics</h2><div id="topics"></div></nav>
+  </aside>
+  <main>
+    <section class="chart" aria-label="Publication timeline">
+      <div class="chart-heading">
+        <h2 data-icon="chart">Papers by year</h2>
+        <div id="legend">
+          <button data-kind="conference"><i class="conference"></i>Conferences</button>
+          <button data-kind="journal"><i class="journal"></i>Journals</button>
+          <button data-kind="preprint"><i class="preprint"></i>arXiv</button>
+        </div>
+      </div>
+      <div id="years"></div>
     </section>
-
-    <div class="results-line">
-      <p id="showing" aria-live="polite"></p>
-      <button id="reset" class="reset-button" type="button" hidden>Reset filters</button>
+    <div class="toolbar">
+      <label data-icon="search"><input id="search" type="search" aria-label="Search papers" placeholder="Search titles, abstracts, authors, topics, or DOI…" autocomplete="off"></label>
+      <select id="year" aria-label="Filter by year"><option value="all">All years</option></select>
+      <select id="venue" aria-label="Filter by venue"><option value="all">All venues</option></select>
     </div>
-
-    <section id="papers" class="paper-list" aria-label="Papers"></section>
-
-    <footer class="site-footer">
-      <p>A curated starting point, not an exhaustive bibliography. CCF labels describe venues, not individual paper quality; arXiv items are preprints.</p>
-      <p>Reading status and notes are saved automatically. Browser records are migrated when the durable server starts.</p>
-      <p id="storage-status" class="storage-status">Connecting to durable storage…</p>
-      <p>Metadata: <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a> · Venue guide: <a href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank" rel="noopener noreferrer">CCF recommended list</a></p>
+    <div class="results">
+      <div><span id="showing" aria-live="polite"></span> <button id="reset" hidden>Clear filters</button></div>
+      <label data-icon="sort"><select id="order" aria-label="Sort or group papers">
+        <option value="desc">Newest first</option><option value="asc">Oldest first</option><option value="venue">By venue</option>
+      </select></label>
+    </div>
+    <section id="papers" aria-label="Papers"></section>
+    <footer>
+      <p>Sources · Conference websites · <a href="https://dblp.org/xml/">DBLP</a> · <a href="https://openalex.org/">OpenAlex</a> · <a href="https://www.ccf.org.cn/Academic_Evaluation/By_category/">CCF venue list</a> · <a href="https://github.com/SEDSLab/DBMS-Testing-Paper-Summary#readme">Coverage &amp; method</a></p>
     </footer>
   </main>
+  <button id="top" data-icon="top" aria-label="Back to top" hidden></button>
 </body>
 </html>
