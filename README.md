@@ -1,5 +1,7 @@
 # DBMS Testing Paper Summary
 
+**简体中文** · [English](README.en.md)　|　[浏览在线论文库](https://sedslab.github.io/DBMS-Testing-Paper-Summary/)
+
 收录 **CCF-A 类会议和期刊** 的 DBMS Testing 论文，并将 **arXiv 预印本** 单独分类。直接打开 `DMBS testing website/index.html` 即可使用。点击年度柱形图、会议、期刊或 arXiv 图例、Venue 和研究主题进行组合筛选。搜索支持标题、摘要、作者、主题及 DOI，排序菜单可选 **By venue**。
 
 点击论文标题、卡片空白处或 **Abstract** 展开原文摘要，再点一次收起。**Abstract source** 可查看摘要来源，**Paper** 或 **Accepted** 打开论文或会议页面。尚未找到摘要的条目标为 **Abstract pending**。已收录的摘要随书目发布，可离线阅读。
@@ -39,7 +41,7 @@
 - 主要研究对象为 DBMS、SQL / 图查询引擎、优化器、事务隔离、分布式存储等。检索结合 testing、fuzzing、logic bugs、runtime errors、performance regression、metamorphic、isolation checking 等方法与问题词。
 - 正式发表渠道排除 CCF-B、C 和未分级 venue。排除 Workshop、Demo、Companion、产业展示等非主会研究轨道。通常只有能核对论文集名和至少 8 页页码范围的 DBLP 会议记录才自动纳入。页数是分流信号，不能证明文章类型。
 - 应用层测试、一般 SQL 注入、Text-to-SQL 模型评测及纯吞吐量排名不属于主要范围。不确定的候选进入复核表。
-- `scripts/decisions.json` 按 DBLP key 记录人工纳入或排除决定，纳入仍受白名单限制。已经入库的错误条目还需从 `data/papers.js` 删除，官网特例可在 `excluded()` 中记录。
+- [decisions.json](DMBS%20testing%20website/scripts/decisions.json) 按 DBLP key 记录人工纳入或排除决定，纳入仍受白名单限制。已经入库的错误条目还需从 `data/papers.js` 删除，官网特例可在 `excluded()` 中记录。
 
 ## 覆盖检查
 
@@ -49,12 +51,13 @@
 
 **无法保证零遗漏。** 对照集用于检测规则退化，曾参与规则调整，不代表整个领域。官网未更新、页面模板改变、标题没出现目标词、改题和来源延迟都可能漏收。建议定期查阅新一届主会目录及综述参考文献，补充独立对照论文。
 
-每次刷新后，在 Actions 的 **coverage** 附件查阅以下文件。
+这份快照有 145 篇论文附带摘要。每次刷新后，可在 Actions 的 **coverage** 附件查阅以下文件。
 
 | 文件 | 检查内容 |
 | --- | --- |
 | `sources.json` | 每个官网 URL、届次、解析数量及未成功原因 |
 | `report.json` | 官网新增、正式题录补全、来源与对照集缺失情况 |
+| `abstract-sources.json`、`abstract-review.tsv` | 摘要缺失情况、接口错误和用于筛选的摘要证据 |
 | `official-review.tsv`、`review.tsv` | 官网与 DBLP 的待复核题录 |
 | `leads.tsv` | 引用和社区清单的未匹配线索，可能含范围外文献 |
 
@@ -69,7 +72,7 @@
 3. 推送 main 会触发校验和部署。计划每周一北京时间 09:17 全量刷新，成功后只提交 `data/papers.js`，并发布 HTML、CSS、app.js 和 data/papers.js。调度可能延迟，公开仓库长期无活动可能被[停用计划任务](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows)。
 4. 旧版本的 `data/progress.json` 不参与网站或部署。若仓库原先已跟踪该文件，请注意 Git 历史仍可能包含其内容。
 
-本地可直接打开 HTML，或在 `DMBS testing website` 中运行 `python server.py` 后访问 http://127.0.0.1:8000/ 。预览服务器仅提供上述四个静态文件。
+本地可直接打开 HTML，或在 `DMBS testing website` 中运行 `python server.py` 后访问[本地预览](http://127.0.0.1:8000/)。预览服务器仅提供上述四个静态文件。
 
 使用 Python 3.12 在同一目录运行以下命令。完整更新需下载约 1.1 GB 的 DBLP 压缩书目。
 
