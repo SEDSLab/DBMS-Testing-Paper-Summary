@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A curated, searchable index of DBMS testing research papers.">
+  <title>DBMS Testing Paper Summary</title>
+  <link rel="stylesheet" href="styles.css?v=3">
+  <script src="data/papers.js?v=3" defer></script>
+  <script src="app.js?v=3" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="heading-group">
+        <h1><span>DBMS Testing</span> Paper Summary</h1>
+        <p id="total" class="total-count" aria-label="Total paper count"></p>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <nav class="view-tabs" aria-label="Paper views">
+      <button class="view-tab active" type="button" data-view="all" aria-pressed="true">All papers</button>
+      <button class="view-tab" type="button" data-view="read" aria-pressed="false">
+        Read <span id="read-count" class="read-count" aria-label="Number of read papers">0</span>
+      </button>
+    </nav>
+
+    <section class="filters" aria-label="Paper filters">
+      <label class="search-field">
+        <span class="sr-only">Search papers</span>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+        <input id="search" type="search" placeholder="Search by title, author, topic…" autocomplete="off">
+      </label>
+
+      <label class="select-field">
+        <span class="sr-only">Filter by year</span>
+        <select id="year">
+          <option value="all">All Years</option>
+        </select>
+      </label>
+
+      <label class="select-field">
+        <span class="sr-only">Filter by venue</span>
+        <select id="venue">
+          <option value="all">All Venues</option>
+        </select>
+      </label>
+    </section>
+
+    <div class="results-line">
+      <p id="showing" aria-live="polite"></p>
+      <button id="reset" class="reset-button" type="button" hidden>Reset filters</button>
+    </div>
+
+    <section id="papers" class="paper-list" aria-label="Papers"></section>
+
+    <footer class="site-footer">
+      <p>A curated starting point, not an exhaustive bibliography. CCF labels describe venues, not individual paper quality; arXiv items are preprints.</p>
+      <p>Reading status and notes are saved automatically. Browser records are migrated when the durable server starts.</p>
+      <p id="storage-status" class="storage-status">Connecting to durable storage…</p>
+      <p>Metadata: <a href="https://openalex.org/" target="_blank" rel="noopener noreferrer">OpenAlex</a> · Venue guide: <a href="https://www.ccf.org.cn/Academic_Evaluation/By_category/" target="_blank" rel="noopener noreferrer">CCF recommended list</a></p>
+    </footer>
+  </main>
+</body>
+</html>
